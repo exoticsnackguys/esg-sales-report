@@ -12,10 +12,9 @@ A web app for Exotic Snack Guys franchisees to generate Square-style monthly sal
 ## Usage
 
 1. Share the GitHub Pages link with franchisees
-2. They enter the access code: `SnackReport1!`
-3. Fill in location, period, gross sales, returns
-4. Click **Look up** to auto-fill the tax rate
-5. Click **Generate Report** → download PNG or PDF
+2. Fill in location, period, gross sales, returns
+3. Click **Look up** to auto-fill the tax rate
+4. Click **Generate Report** → download PNG or PDF
 
 ## Adding new locations to the tax rate lookup
 
