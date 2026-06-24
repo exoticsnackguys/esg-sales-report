@@ -9,14 +9,14 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --black: #111111; --white: #ffffff; --gray-50: #f9f9f9;
-    --gray-100: #f0f0f0; --gray-300: #d0d0d0; --gray-500: #888888;
-    --gray-700: #444444; --error: #cc3333;
+    --black: #111; --white: #fff; --gray-50: #f9f9f9;
+    --gray-100: #f0f0f0; --gray-300: #d0d0d0; --gray-500: #888;
+    --gray-700: #444; --error: #cc3333; --success: #1a7a4a;
   }
   body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--black); min-height: 100vh; }
 
-  /* Lock screen */
-  #lock-screen {
+  /* ── Lock ── */
+  #lock {
     position: fixed; inset: 0; background: var(--black);
     display: flex; align-items: center; justify-content: center; z-index: 1000;
   }
@@ -24,18 +24,17 @@
     background: var(--white); border-radius: 16px; padding: 48px 40px 40px;
     width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px;
   }
-  .lock-logo { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-500); }
+  .lock-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-500); }
   .lock-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
   .lock-sub { font-size: 13px; color: var(--gray-500); margin-top: -8px; }
-  .lock-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-700); margin-bottom: 6px; display: block; }
+  .lock-field { display: flex; flex-direction: column; gap: 6px; }
+  .lock-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-700); }
   .lock-input {
-    width: 100%; border: 1.5px solid var(--gray-300); border-radius: 8px;
+    border: 1.5px solid var(--gray-300); border-radius: 8px;
     padding: 12px 14px; font-size: 15px; font-family: 'Inter', sans-serif;
-    color: var(--black); outline: none; letter-spacing: 0.08em; transition: border-color 0.15s;
+    color: var(--black); outline: none; letter-spacing: 0.06em; transition: border-color 0.15s;
   }
   .lock-input:focus { border-color: var(--black); }
-  .lock-input.shake { animation: shake 0.4s; border-color: var(--error); }
-  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 60%{transform:translateX(6px)} }
   .lock-error { font-size: 12px; color: var(--error); display: none; }
   .lock-btn {
     background: var(--black); color: var(--white); border: none; border-radius: 8px;
@@ -43,8 +42,10 @@
     cursor: pointer; -webkit-font-smoothing: antialiased; transition: opacity 0.15s;
   }
   .lock-btn:hover { opacity: 0.85; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .shake { animation: shake 0.35s ease; border-color: var(--error) !important; }
 
-  /* App */
+  /* ── App ── */
   #app { display: none; }
   .nav {
     background: var(--white); border-bottom: 1px solid #e8e8e8;
@@ -52,195 +53,234 @@
     justify-content: space-between; position: sticky; top: 0; z-index: 10;
   }
   .nav-brand { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .nav-sub { font-size: 12px; color: var(--gray-500); }
+  .nav-tag { font-size: 12px; color: var(--gray-500); }
 
   .main {
-    max-width: 860px; margin: 0 auto; padding: 36px 24px 80px;
+    max-width: 880px; margin: 0 auto; padding: 36px 24px 100px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;
   }
+
   .card { background: var(--white); border-radius: 12px; border: 1px solid #e8e8e8; padding: 28px; }
-  .card-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 20px; }
+  .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 20px; }
 
   .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
   .field:last-of-type { margin-bottom: 0; }
-  .field label { font-size: 11px; font-weight: 700; color: var(--gray-700); letter-spacing: 0.05em; text-transform: uppercase; }
+  .field label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-700); }
   .field input {
-    border: 1.5px solid var(--gray-300); border-radius: 8px; padding: 10px 12px;
-    font-size: 14px; font-family: 'Inter', sans-serif; color: var(--black);
-    outline: none; transition: border-color 0.15s; width: 100%;
+    border: 1.5px solid var(--gray-300); border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; font-family: 'Inter', sans-serif;
+    color: var(--black); outline: none; transition: border-color 0.15s; width: 100%;
   }
   .field input:focus { border-color: var(--black); }
   .field-hint { font-size: 11px; color: var(--gray-500); }
 
-  .lookup-row { display: flex; gap: 8px; align-items: flex-end; }
-  .lookup-row .field { flex: 1; margin-bottom: 0; }
+  .zip-row { display: flex; gap: 8px; align-items: flex-end; }
+  .zip-row .field { flex: 1; margin-bottom: 0; }
   .lookup-btn {
-    background: var(--gray-100); border: 1.5px solid var(--gray-300); border-radius: 8px;
-    padding: 0 14px; font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
-    color: var(--black); cursor: pointer; height: 42px; white-space: nowrap; transition: background 0.15s;
+    height: 42px; padding: 0 16px; background: var(--black); color: var(--white);
+    border: none; border-radius: 8px; font-size: 12px; font-weight: 700;
+    font-family: 'Inter', sans-serif; cursor: pointer; white-space: nowrap;
+    -webkit-font-smoothing: antialiased; transition: opacity 0.15s; flex-shrink: 0;
   }
-  .lookup-btn:hover { background: #e0e0e0; }
-  .lookup-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .lookup-btn:hover { opacity: 0.8; }
+  .lookup-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  .tax-result { margin-top: 10px; padding: 12px 14px; background: var(--gray-50); border-radius: 8px; border: 1px solid #e8e8e8; font-size: 12px; display: none; }
-  .tax-result.visible { display: block; }
-  .tax-result-heading { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); margin-bottom: 8px; }
-  .tax-line { display: flex; justify-content: space-between; color: var(--gray-700); padding: 2px 0; }
-  .tax-total { display: flex; justify-content: space-between; font-weight: 700; color: var(--black); margin-top: 6px; padding-top: 6px; border-top: 1px solid #e0e0e0; }
+  .tax-box {
+    margin-top: 12px; padding: 14px; background: var(--gray-50);
+    border-radius: 8px; border: 1px solid #e8e8e8; display: none;
+  }
+  .tax-box.visible { display: block; }
+  .tax-box-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 10px; }
+  .tax-line { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--gray-700); padding: 3px 0; }
+  .tax-line.total { font-weight: 700; color: var(--black); border-top: 1px solid #e0e0e0; margin-top: 6px; padding-top: 8px; font-size: 13px; }
+  .tax-line.city-line { display: none; }
 
-  .divider { border: none; border-top: 1px solid #f0f0f0; margin: 20px 0; }
+  .override-row { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+  .override-row label { font-size: 11px; color: var(--gray-500); flex-shrink: 0; }
+  .override-row input {
+    border: 1.5px solid var(--gray-300); border-radius: 6px; padding: 6px 10px;
+    font-size: 13px; font-family: 'Inter', sans-serif; color: var(--black);
+    outline: none; width: 80px; transition: border-color 0.15s;
+  }
+  .override-row input:focus { border-color: var(--black); }
+  .override-row span { font-size: 13px; color: var(--gray-500); }
 
+  .divider { border: none; border-top: 1px solid #f0f0f0; margin: 22px 0; }
+
+  .calc-placeholder { font-size: 12px; color: #bbb; padding: 6px 0; }
+  .calc-rows { display: none; }
   .calc-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f5f5f5; font-size: 13.5px; }
   .calc-row:last-child { border-bottom: none; }
-  .calc-row.total { font-weight: 700; font-size: 14px; }
-  .calc-row .val { font-variant-numeric: tabular-nums; }
-  .calc-empty { font-size: 12px; color: #bbb; padding: 8px 0; }
+  .calc-row.bold { font-weight: 700; font-size: 14px; }
+  .calc-val { font-variant-numeric: tabular-nums; }
 
-  .generate-btn {
+  .gen-btn {
     width: 100%; background: var(--black); color: var(--white); border: none;
     border-radius: 8px; padding: 14px; font-size: 14px; font-weight: 700;
     font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 20px;
     -webkit-font-smoothing: antialiased; transition: opacity 0.15s;
   }
-  .generate-btn:hover { opacity: 0.85; }
-  .generate-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .gen-btn:hover { opacity: 0.85; }
+  .gen-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-  /* Preview */
+  /* ── Preview ── */
   .preview-card { grid-column: 1 / -1; display: none; }
   .preview-card.visible { display: block; }
-  .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .dl-actions { display: flex; gap: 8px; }
+  .preview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .dl-row { display: flex; gap: 8px; }
   .dl-btn {
     border: 1.5px solid var(--gray-300); background: var(--white); border-radius: 999px;
     padding: 8px 18px; font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
     color: var(--black); cursor: pointer; transition: background 0.15s;
   }
   .dl-btn:hover { background: var(--gray-100); }
-  .dl-btn.primary { background: var(--black); color: var(--white); border-color: var(--black); }
-  .dl-btn.primary:hover { opacity: 0.85; background: var(--black); }
+  .dl-btn.dark { background: var(--black); color: var(--white); border-color: var(--black); }
+  .dl-btn.dark:hover { opacity: 0.85; background: var(--black); }
 
-  #report-frame { border: 1px solid #e8e8e8; border-radius: 8px; overflow: hidden; }
+  #report-wrap { border: 1px solid #e8e8e8; border-radius: 8px; overflow: hidden; background: #fff; }
 
-  /* Square report styles */
+  /* ── Square report styles ── */
+  .sq { font-family: 'Inter', -apple-system, sans-serif; background: #fff; }
   .sq-top { display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:52px; border-bottom:1px solid #e8e8e8; }
-  .sq-top-title { font-size:14px; font-weight:400; color:#1a1a1a; font-family:'Inter',sans-serif; }
+  .sq-top-title { font-size:14px; color:#1a1a1a; }
   .sq-top-title strong { font-weight:600; }
   .sq-top-right { display:flex; gap:10px; align-items:center; }
-  .sq-edit { border:1.5px solid #c8c8c8; background:#fff; border-radius:999px; padding:7px 22px; font-size:13px; font-weight:500; font-family:'Inter',sans-serif; color:#1a1a1a; }
-  .sq-new { border:none; background:#1a1a1a; color:#fff; border-radius:999px; padding:8px 24px; font-size:13px; font-weight:700; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; }
+  .sq-btn-e { border:1.5px solid #c8c8c8; background:#fff; border-radius:999px; padding:7px 22px; font-size:13px; font-weight:500; font-family:'Inter',sans-serif; color:#1a1a1a; }
+  .sq-btn-n { border:none; background:#1a1a1a; color:#fff; border-radius:999px; padding:8px 24px; font-size:13px; font-weight:700; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; }
   .sq-filters { display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:52px; border-bottom:1px solid #e8e8e8; }
   .sq-pills { display:flex; gap:8px; align-items:center; }
   .sq-pill-mo { display:inline-flex; align-items:center; background:#f0f0f0; border-radius:999px; padding:10px 12px; font-size:13px; font-family:'Inter',sans-serif; color:#666; gap:4px; }
   .sq-pill { display:inline-flex; align-items:center; gap:5px; background:#f0f0f0; border-radius:999px; padding:10px 16px; font-size:13px; font-family:'Inter',sans-serif; color:#666; }
   .sq-caret { width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; border-top:4.5px solid #888; display:inline-block; vertical-align:middle; }
-  .sq-body { padding:36px 28px 48px; font-family:'Inter',sans-serif; }
+  .sq-body { padding:36px 28px 48px; }
   .sq-h1 { font-size:20px; font-weight:700; color:#1a1a1a; letter-spacing:-0.02em; margin-bottom:3px; }
   .sq-h2 { font-size:13px; color:#666; margin-bottom:28px; }
-  .sq-table { width:100%; border-collapse:collapse; table-layout:fixed; }
-  .sq-table col.lc { width:18%; }
-  .sq-table col.dc { width:16.4%; }
-  .sq-table thead th { font-size:12px; font-weight:700; color:#1a1a1a; text-align:right; padding:10px 0; border-bottom:1px solid #e8e8e8; white-space:nowrap; }
-  .sq-table thead th.loc { text-align:left; border-right:1px solid #e8e8e8; padding-right:16px; }
-  .sq-table tbody tr { border-bottom:1px solid #f2f2f2; }
-  .sq-table tbody td { font-size:13.5px; color:#1a1a1a; text-align:right; padding:16px 0; white-space:nowrap; }
-  .sq-table tbody td.loc { text-align:left; border-right:1px solid #e8e8e8; padding-right:16px; }
-  .sq-table .tot td { font-weight:700; border-bottom:none; padding:16px 0; }
-  .sq-table .tot td.loc { padding-right:16px; }
+  .sq-tbl { width:100%; border-collapse:collapse; table-layout:fixed; }
+  .sq-tbl col.lc { width:18%; }
+  .sq-tbl col.dc { width:16.4%; }
+  .sq-tbl thead th { font-size:12px; font-weight:700; color:#1a1a1a; text-align:right; padding:10px 0; border-bottom:1px solid #e8e8e8; white-space:nowrap; }
+  .sq-tbl thead th.loc { text-align:left; border-right:1px solid #e8e8e8; padding-right:16px; }
+  .sq-tbl tbody tr { border-bottom:1px solid #f2f2f2; }
+  .sq-tbl tbody td { font-size:13.5px; color:#1a1a1a; text-align:right; padding:16px 0; white-space:nowrap; }
+  .sq-tbl tbody td.loc { text-align:left; border-right:1px solid #e8e8e8; padding-right:16px; }
+  .sq-tbl .tot td { font-weight:700; border-bottom:none; padding:16px 0; }
+  .sq-tbl .tot td.loc { padding-right:16px; }
 
   @media(max-width:640px) {
-    .main { grid-template-columns:1fr; padding:20px 16px 60px; }
+    .main { grid-template-columns:1fr; padding:20px 16px 80px; }
     .preview-card { grid-column:1; }
     .nav { padding:0 16px; }
+    .lock-box { margin: 16px; }
   }
 </style>
 </head>
 <body>
 
-<div id="lock-screen">
+<!-- Lock Screen -->
+<div id="lock">
   <div class="lock-box">
-    <div class="lock-logo">Exotic Snack Guys</div>
+    <div class="lock-eyebrow">Exotic Snack Guys</div>
     <div class="lock-title">Sales Report<br>Generator</div>
-    <div class="lock-sub">Enter your access code to continue</div>
-    <div>
+    <div class="lock-sub">Enter your franchisee access code</div>
+    <div class="lock-field">
       <label class="lock-label">Access Code</label>
-      <input type="password" class="lock-input" id="lock-input" placeholder="••••••••••••" autocomplete="off">
-      <div class="lock-error" id="lock-error" style="margin-top:6px;">Incorrect code. Try again.</div>
+      <input type="password" id="lock-in" class="lock-input" placeholder="••••••••••••" autocomplete="off">
+      <div class="lock-error" id="lock-err">Incorrect code — try again.</div>
     </div>
-    <button class="lock-btn" onclick="checkPassword()">Continue →</button>
+    <button class="lock-btn" onclick="unlock()">Continue →</button>
   </div>
 </div>
 
+<!-- App -->
 <div id="app">
   <nav class="nav">
     <div class="nav-brand">Exotic Snack Guys</div>
-    <div class="nav-sub">Sales Report Generator</div>
+    <div class="nav-tag">Sales Report Generator</div>
   </nav>
 
   <div class="main">
 
+    <!-- Left card: store + tax -->
     <div class="card">
-      <div class="card-title">Store Details</div>
+      <div class="card-label">Store Details</div>
+
       <div class="field">
         <label>Location Name</label>
-        <input type="text" id="location" placeholder="e.g. Tallahassee" oninput="recalc()">
-        <div class="field-hint">Appears on report — no state needed</div>
+        <input type="text" id="f-location" placeholder="e.g. Tallahassee" oninput="recalc()">
+        <div class="field-hint">Appears on report — city only, no state</div>
       </div>
+
       <div class="field">
         <label>Report Period</label>
-        <input type="text" id="period" placeholder="e.g. May 2026" oninput="recalc()">
+        <input type="text" id="f-period" placeholder="e.g. May 2026" oninput="recalc()">
       </div>
+
       <hr class="divider">
-      <div class="card-title">Tax Rate</div>
-      <div class="field">
-        <label>City, State</label>
-        <input type="text" id="city-state" placeholder="e.g. Tallahassee, FL">
-        <div class="field-hint">Used for tax lookup only</div>
-      </div>
-      <div class="lookup-row">
-        <div class="field" style="margin-bottom:0">
-          <label>Combined Rate (%)</label>
-          <input type="number" id="tax-rate" placeholder="e.g. 7.5" step="0.01" min="0" max="20" oninput="recalc()">
+      <div class="card-label">Tax Rate Lookup</div>
+
+      <div class="zip-row">
+        <div class="field">
+          <label>Store ZIP Code</label>
+          <input type="text" id="f-zip" placeholder="e.g. 32301" maxlength="5" oninput="this.value=this.value.replace(/\D/g,'')">
         </div>
-        <button class="lookup-btn" id="lookup-btn" onclick="lookupTax()">Look up →</button>
+        <button class="lookup-btn" id="lookup-btn" onclick="lookupTax()">Look up</button>
       </div>
-      <div class="tax-result" id="tax-result">
-        <div class="tax-result-heading">Rates found</div>
-        <div id="tax-breakdown"></div>
+
+      <div class="tax-box" id="tax-box">
+        <div class="tax-box-label">Rates found</div>
+        <div class="tax-line" id="tl-state"></div>
+        <div class="tax-line city-line" id="tl-county"></div>
+        <div class="tax-line city-line" id="tl-city"></div>
+        <div class="tax-line city-line" id="tl-local"></div>
+        <div class="tax-line total" id="tl-combined"></div>
+        <div class="override-row">
+          <label>Override rate:</label>
+          <input type="number" id="f-tax-rate" step="0.01" min="0" max="30" oninput="recalc()">
+          <span>%</span>
+        </div>
       </div>
     </div>
 
+    <!-- Right card: sales + calculated -->
     <div class="card">
-      <div class="card-title">Sales Figures</div>
+      <div class="card-label">Sales Figures</div>
+
       <div class="field">
         <label>Gross Sales ($)</label>
-        <input type="number" id="gross" placeholder="e.g. 47148.67" step="0.01" min="0" oninput="recalc()">
+        <input type="number" id="f-gross" placeholder="e.g. 47148.67" step="0.01" min="0" oninput="recalc()">
       </div>
+
       <div class="field">
         <label>Returns ($)</label>
-        <input type="number" id="returns" placeholder="e.g. 39.94" step="0.01" min="0" oninput="recalc()">
-        <div class="field-hint">Enter as a positive number</div>
+        <input type="number" id="f-returns" placeholder="e.g. 39.94" step="0.01" min="0" oninput="recalc()">
+        <div class="field-hint">Enter as positive number</div>
       </div>
+
       <hr class="divider">
-      <div class="card-title">Calculated</div>
-      <div id="calc-empty" class="calc-empty">Enter gross sales, returns & tax rate to see totals</div>
-      <div id="calc-rows" style="display:none">
-        <div class="calc-row"><span>Net Sales</span><span class="val" id="v-net">—</span></div>
-        <div class="calc-row"><span>Tax</span><span class="val" id="v-tax">—</span></div>
-        <div class="calc-row total"><span>Total Collected</span><span class="val" id="v-total">—</span></div>
+      <div class="card-label">Calculated</div>
+
+      <div class="calc-placeholder" id="calc-ph">Enter sales figures and look up tax rate to see totals</div>
+      <div class="calc-rows" id="calc-rows">
+        <div class="calc-row"><span>Net Sales</span><span class="calc-val" id="v-net">—</span></div>
+        <div class="calc-row"><span>Tax</span><span class="calc-val" id="v-tax">—</span></div>
+        <div class="calc-row bold"><span>Total Collected</span><span class="calc-val" id="v-total">—</span></div>
       </div>
-      <button class="generate-btn" id="gen-btn" onclick="generateReport()" disabled>Generate Report</button>
+
+      <button class="gen-btn" id="gen-btn" onclick="generate()" disabled>Generate Report</button>
     </div>
 
+    <!-- Preview (full width) -->
     <div class="card preview-card" id="preview-card">
-      <div class="preview-header">
-        <div class="card-title" style="margin-bottom:0">Preview</div>
-        <div class="dl-actions">
+      <div class="preview-head">
+        <div class="card-label" style="margin-bottom:0">Report Preview</div>
+        <div class="dl-row">
           <button class="dl-btn" onclick="dlPNG()">↓ PNG</button>
-          <button class="dl-btn primary" onclick="dlPDF()">↓ PDF</button>
+          <button class="dl-btn" onclick="dlJPG()">↓ JPEG</button>
+          <button class="dl-btn dark" onclick="dlPDF()">↓ PDF</button>
         </div>
       </div>
-      <div id="report-frame">
-        <div id="sq-report"></div>
+      <div id="report-wrap">
+        <div id="sq-report" class="sq"></div>
       </div>
     </div>
 
@@ -248,119 +288,111 @@
 </div>
 
 <script>
+// ── Auth ──────────────────────────────────────────────────────
 const PWD = 'SnackReport1!';
-
-function checkPassword() {
-  const v = document.getElementById('lock-input').value;
-  if (v === PWD) {
-    document.getElementById('lock-screen').style.display = 'none';
+function unlock() {
+  const inp = document.getElementById('lock-in');
+  if (inp.value === PWD) {
+    document.getElementById('lock').style.display = 'none';
     document.getElementById('app').style.display = 'block';
   } else {
-    const inp = document.getElementById('lock-input');
     inp.classList.add('shake');
-    document.getElementById('lock-error').style.display = 'block';
+    document.getElementById('lock-err').style.display = 'block';
     inp.value = '';
-    setTimeout(() => inp.classList.remove('shake'), 500);
+    setTimeout(() => inp.classList.remove('shake'), 400);
   }
 }
-document.getElementById('lock-input').addEventListener('keydown', e => { if (e.key==='Enter') checkPassword(); });
+document.getElementById('lock-in').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 
-// Known FL rates for ESG locations — expandable
-const KNOWN_RATES = {
-  'tallahassee':      { state:6, stateLabel:'Florida', county:'Leon',      countyRate:1.5 },
-  'altamonte':        { state:6, stateLabel:'Florida', county:'Seminole',   countyRate:1   },
-  'altamonte springs':{ state:6, stateLabel:'Florida', county:'Seminole',   countyRate:1   },
-  'coral springs':    { state:6, stateLabel:'Florida', county:'Broward',    countyRate:1   },
-  'orlando':          { state:6, stateLabel:'Florida', county:'Orange',     countyRate:0.5 },
-  'miami':            { state:6, stateLabel:'Florida', county:'Miami-Dade', countyRate:1   },
-  'jacksonville':     { state:6, stateLabel:'Florida', county:'Duval',      countyRate:1.5 },
-  'tampa':            { state:6, stateLabel:'Florida', county:'Hillsborough',countyRate:1.5},
-  'gainesville':      { state:6, stateLabel:'Florida', county:'Alachua',    countyRate:1   },
-  'pensacola':        { state:6, stateLabel:'Florida', county:'Escambia',   countyRate:1.5 },
-  'fort lauderdale':  { state:6, stateLabel:'Florida', county:'Broward',    countyRate:1   },
-  'st. petersburg':   { state:6, stateLabel:'Florida', county:'Pinellas',   countyRate:1   },
-  'clearwater':       { state:6, stateLabel:'Florida', county:'Pinellas',   countyRate:1   },
-};
-
+// ── Tax Lookup ─────────────────────────────────────────────────
 async function lookupTax() {
-  const cityState = document.getElementById('city-state').value.trim();
-  if (!cityState) { alert('Enter a city and state first.'); return; }
+  const zip = document.getElementById('f-zip').value.trim();
+  if (zip.length !== 5) { alert('Please enter a valid 5-digit ZIP code.'); return; }
+
   const btn = document.getElementById('lookup-btn');
   btn.textContent = '...'; btn.disabled = true;
 
-  const city = cityState.split(',')[0].trim().toLowerCase();
-  const rate = KNOWN_RATES[city];
+  try {
+    const res = await fetch(`https://salestaxzip.com/api/v1/rate/${zip}`);
+    if (!res.ok) throw new Error('API error');
+    const json = await res.json();
+    const d = json.data;
+    const rates = d.rates;
 
-  if (rate) {
-    const combined = rate.state + rate.countyRate;
-    document.getElementById('tax-rate').value = combined;
-    document.getElementById('tax-breakdown').innerHTML = `
-      <div class="tax-line"><span>${rate.stateLabel} state</span><span>${rate.state}%</span></div>
-      <div class="tax-line"><span>${rate.county} County</span><span>${rate.countyRate}%</span></div>
-      <div class="tax-total"><span>Combined</span><span>${combined}%</span></div>
-    `;
-    document.getElementById('tax-result').classList.add('visible');
+    const statePct  = +(rates.state  * 100).toFixed(4);
+    const countyPct = +(rates.county * 100).toFixed(4);
+    const cityPct   = +(rates.city   * 100).toFixed(4);
+    const localPct  = +(rates.local  * 100).toFixed(4);
+    const combined  = +(rates.combined * 100).toFixed(4);
+
+    document.getElementById('tl-state').innerHTML    = `<span>${d.state} state</span><span>${statePct}%</span>`;
+    document.getElementById('tl-county').innerHTML   = countyPct > 0 ? `<span>County</span><span>${countyPct}%</span>` : '';
+    document.getElementById('tl-city').innerHTML     = cityPct   > 0 ? `<span>${d.city} city</span><span>${cityPct}%</span>` : '';
+    document.getElementById('tl-local').innerHTML    = localPct  > 0 ? `<span>Local/district</span><span>${localPct}%</span>` : '';
+    document.getElementById('tl-combined').innerHTML = `<span>Combined rate</span><span>${combined}%</span>`;
+
+    // Show non-zero rows
+    ['tl-county','tl-city','tl-local'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.display = el.innerHTML ? 'flex' : 'none';
+    });
+
+    document.getElementById('f-tax-rate').value = combined;
+    document.getElementById('tax-box').classList.add('visible');
     recalc();
-  } else {
-    alert(`No rate on file for "${cityState.split(',')[0].trim()}". Please enter the combined rate manually.`);
+  } catch(e) {
+    alert(`Could not find tax rate for ZIP ${zip}. Please enter the combined rate manually in the Override field.`);
+    document.getElementById('tax-box').classList.add('visible');
   }
 
-  btn.textContent = 'Look up →'; btn.disabled = false;
+  btn.textContent = 'Look up'; btn.disabled = false;
 }
 
+// ── Calculations ──────────────────────────────────────────────
 function fmt(n) {
   if (isNaN(n) || n === null) return '—';
-  const abs = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return n < 0 ? `($${abs})` : `$${abs}`;
 }
 
 function recalc() {
-  const gross   = parseFloat(document.getElementById('gross').value) || 0;
-  const returns = parseFloat(document.getElementById('returns').value) || 0;
-  const rate    = parseFloat(document.getElementById('tax-rate').value) || 0;
-  const location = document.getElementById('location').value.trim();
-  const period   = document.getElementById('period').value.trim();
+  const gross   = parseFloat(document.getElementById('f-gross').value)   || 0;
+  const returns = parseFloat(document.getElementById('f-returns').value) || 0;
+  const rate    = parseFloat(document.getElementById('f-tax-rate').value) || 0;
+  const loc     = document.getElementById('f-location').value.trim();
+  const period  = document.getElementById('f-period').value.trim();
 
   if (!gross || !rate) {
-    document.getElementById('calc-empty').style.display = 'block';
+    document.getElementById('calc-ph').style.display = 'block';
     document.getElementById('calc-rows').style.display = 'none';
     document.getElementById('gen-btn').disabled = true;
     return;
   }
 
-  const net   = gross - returns;
-  const tax   = Math.round(net * (rate/100) * 100) / 100;
-  const total = net + tax;
+  const net   = Math.round((gross - returns) * 100) / 100;
+  const tax   = Math.round(net * (rate / 100) * 100) / 100;
+  const total = Math.round((net + tax) * 100) / 100;
 
   document.getElementById('v-net').textContent   = fmt(net);
   document.getElementById('v-tax').textContent   = `${fmt(tax)} (${rate}%)`;
   document.getElementById('v-total').textContent = fmt(total);
 
-  document.getElementById('calc-empty').style.display = 'none';
+  document.getElementById('calc-ph').style.display = 'none';
   document.getElementById('calc-rows').style.display = 'block';
-  document.getElementById('gen-btn').disabled = !(gross && rate && location && period);
+  document.getElementById('gen-btn').disabled = !(gross && rate && loc && period);
 }
 
-function generateReport() {
-  const location = document.getElementById('location').value.trim();
-  const period   = document.getElementById('period').value.trim();
-  const gross    = parseFloat(document.getElementById('gross').value);
-  const returns  = parseFloat(document.getElementById('returns').value) || 0;
-  const rate     = parseFloat(document.getElementById('tax-rate').value);
-  const net      = gross - returns;
-  const tax      = Math.round(net * (rate/100) * 100) / 100;
-  const total    = net + tax;
-
+// ── Report HTML ───────────────────────────────────────────────
+function buildReport(loc, period, gross, returns, net, tax, total) {
   const dlSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
-
-  document.getElementById('sq-report').innerHTML = `
+  return `
     <div class="sq-top">
-      <div class="sq-top-title">Custom Reports:&nbsp;&nbsp;<strong>Total Monthly Sales - ESG</strong> <span style="font-size:10px;color:#999">▾</span></div>
-      <div class="sq-top-right"><div class="sq-edit">Edit</div><div class="sq-new">Create New Report</div></div>
+      <div class="sq-top-title">Custom Reports:&nbsp;&nbsp;<strong>Total Monthly Sales - ESG</strong> <span style="font-size:10px;color:#bbb">▾</span></div>
+      <div class="sq-top-right"><div class="sq-btn-e">Edit</div><div class="sq-btn-n">Create New Report</div></div>
     </div>
     <div class="sq-filters">
       <div class="sq-pills">
-        <div class="sq-pill-mo"><span style="color:#999;font-size:12px">‹</span><span style="padding:0 5px">${period}</span><span style="color:#999;font-size:12px">›</span><span class="sq-caret"></span></div>
+        <div class="sq-pill-mo"><span style="color:#aaa;font-size:12px">‹</span><span style="padding:0 5px">${period}</span><span style="color:#aaa;font-size:12px">›</span><span class="sq-caret"></span></div>
         <div class="sq-pill">Reporting day <span class="sq-caret"></span></div>
         <div class="sq-pill">Summary <span class="sq-caret"></span></div>
       </div>
@@ -369,7 +401,7 @@ function generateReport() {
     <div class="sq-body">
       <div class="sq-h1">Sales summary</div>
       <div class="sq-h2">Display By Location</div>
-      <table class="sq-table">
+      <table class="sq-tbl">
         <colgroup><col class="lc"><col class="dc"><col class="dc"><col class="dc"><col class="dc"><col class="dc"></colgroup>
         <thead><tr>
           <th class="loc"></th>
@@ -377,7 +409,7 @@ function generateReport() {
         </tr></thead>
         <tbody>
           <tr>
-            <td class="loc">${location}</td>
+            <td class="loc">${loc}</td>
             <td>${fmt(gross)}</td><td>${fmt(-returns)}</td><td>${fmt(net)}</td><td>${fmt(tax)}</td><td>${fmt(total)}</td>
           </tr>
           <tr class="tot">
@@ -387,36 +419,51 @@ function generateReport() {
         </tbody>
       </table>
     </div>`;
-
-  const pc = document.getElementById('preview-card');
-  pc.classList.add('visible');
-  setTimeout(() => pc.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
 }
 
-function getFilename() {
-  const loc = document.getElementById('location').value.toLowerCase().replace(/\s+/g,'_');
-  const per = document.getElementById('period').value.toLowerCase().replace(/\s+/g,'_');
-  return `square_sales_${loc}_${per}`;
+function generate() {
+  const loc     = document.getElementById('f-location').value.trim();
+  const period  = document.getElementById('f-period').value.trim();
+  const gross   = parseFloat(document.getElementById('f-gross').value);
+  const returns = parseFloat(document.getElementById('f-returns').value) || 0;
+  const rate    = parseFloat(document.getElementById('f-tax-rate').value);
+  const net     = Math.round((gross - returns) * 100) / 100;
+  const tax     = Math.round(net * (rate / 100) * 100) / 100;
+  const total   = Math.round((net + tax) * 100) / 100;
+
+  document.getElementById('sq-report').innerHTML = buildReport(loc, period, gross, returns, net, tax, total);
+  const pc = document.getElementById('preview-card');
+  pc.classList.add('visible');
+  setTimeout(() => pc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+// ── Downloads ─────────────────────────────────────────────────
+function filename(ext) {
+  const loc = document.getElementById('f-location').value.toLowerCase().replace(/\s+/g,'_');
+  const per = document.getElementById('f-period').value.toLowerCase().replace(/\s+/g,'_');
+  return `square_sales_${loc}_${per}.${ext}`;
+}
+
+function capture(scale=2) {
+  return html2canvas(document.getElementById('sq-report'), { scale, backgroundColor: '#fff', useCORS: true, logging: false });
 }
 
 function dlPNG() {
-  html2canvas(document.getElementById('sq-report'), { scale:2, backgroundColor:'#fff', useCORS:true }).then(c => {
-    const a = document.createElement('a');
-    a.download = getFilename() + '.png';
-    a.href = c.toDataURL('image/png');
-    a.click();
-  });
+  capture(2).then(c => { const a = document.createElement('a'); a.download = filename('png'); a.href = c.toDataURL('image/png'); a.click(); });
+}
+
+function dlJPG() {
+  capture(2).then(c => { const a = document.createElement('a'); a.download = filename('jpg'); a.href = c.toDataURL('image/jpeg', 0.95); a.click(); });
 }
 
 function dlPDF() {
-  html2canvas(document.getElementById('sq-report'), { scale:2, backgroundColor:'#fff', useCORS:true }).then(c => {
-    const img = c.toDataURL('image/png');
-    const w = window.open('','_blank');
+  capture(2).then(c => {
+    const w = window.open('', '_blank');
     w.document.write(`<!DOCTYPE html><html><head><title>ESG Report</title>
       <style>*{margin:0;padding:0}body{background:#fff}img{width:100%;display:block}</style></head>
-      <body><img src="${img}"></body></html>`);
+      <body><img src="${c.toDataURL('image/png')}"></body></html>`);
     w.document.close();
-    setTimeout(() => { w.focus(); w.print(); }, 600);
+    setTimeout(() => { w.focus(); w.print(); }, 500);
   });
 }
 </script>
