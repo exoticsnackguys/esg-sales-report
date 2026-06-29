@@ -11,7 +11,7 @@
   :root {
     --black: #111; --white: #fff; --gray-50: #f9f9f9;
     --gray-100: #f0f0f0; --gray-300: #d0d0d0; --gray-500: #888;
-    --gray-700: #444; --error: #cc3333; --success: #1a7a4a;
+    --gray-700: #444; --error: #cc3333;
   }
   body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--black); min-height: 100vh; }
 
@@ -19,9 +19,10 @@
   #lock {
     position: fixed; inset: 0; background: var(--black);
     display: flex; align-items: center; justify-content: center; z-index: 1000;
+    padding: 16px;
   }
   .lock-box {
-    background: var(--white); border-radius: 16px; padding: 48px 40px 40px;
+    background: var(--white); border-radius: 16px; padding: 40px 32px;
     width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px;
   }
   .lock-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-500); }
@@ -31,17 +32,16 @@
   .lock-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-700); }
   .lock-input {
     border: 1.5px solid var(--gray-300); border-radius: 8px;
-    padding: 12px 14px; font-size: 15px; font-family: 'Inter', sans-serif;
-    color: var(--black); outline: none; letter-spacing: 0.06em; transition: border-color 0.15s;
+    padding: 14px; font-size: 16px; font-family: 'Inter', sans-serif;
+    color: var(--black); outline: none; transition: border-color 0.15s; width: 100%;
   }
   .lock-input:focus { border-color: var(--black); }
   .lock-error { font-size: 12px; color: var(--error); display: none; }
   .lock-btn {
     background: var(--black); color: var(--white); border: none; border-radius: 8px;
-    padding: 13px; font-size: 14px; font-weight: 700; font-family: 'Inter', sans-serif;
-    cursor: pointer; -webkit-font-smoothing: antialiased; transition: opacity 0.15s;
+    padding: 15px; font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif;
+    cursor: pointer; -webkit-font-smoothing: antialiased;
   }
-  .lock-btn:hover { opacity: 0.85; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
   .shake { animation: shake 0.35s ease; border-color: var(--error) !important; }
 
@@ -49,27 +49,29 @@
   #app { display: none; }
   .nav {
     background: var(--white); border-bottom: 1px solid #e8e8e8;
-    padding: 0 32px; height: 56px; display: flex; align-items: center;
+    padding: 0 20px; height: 52px; display: flex; align-items: center;
     justify-content: space-between; position: sticky; top: 0; z-index: 10;
   }
-  .nav-brand { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .nav-tag { font-size: 12px; color: var(--gray-500); }
+  .nav-brand { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-tag { font-size: 11px; color: var(--gray-500); }
 
-  .main {
-    max-width: 880px; margin: 0 auto; padding: 36px 24px 100px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;
+  /* ── Form ── */
+  .form-area {
+    max-width: 600px; margin: 0 auto; padding: 24px 16px 40px;
+    display: flex; flex-direction: column; gap: 16px;
   }
 
-  .card { background: var(--white); border-radius: 12px; border: 1px solid #e8e8e8; padding: 28px; }
-  .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 20px; }
+  .card { background: var(--white); border-radius: 12px; border: 1px solid #e8e8e8; padding: 24px; }
+  .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 18px; }
 
-  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
   .field:last-of-type { margin-bottom: 0; }
   .field label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-700); }
   .field input {
     border: 1.5px solid var(--gray-300); border-radius: 8px;
-    padding: 10px 12px; font-size: 14px; font-family: 'Inter', sans-serif;
+    padding: 12px; font-size: 16px; font-family: 'Inter', sans-serif;
     color: var(--black); outline: none; transition: border-color 0.15s; width: 100%;
+    -webkit-appearance: none;
   }
   .field input:focus { border-color: var(--black); }
   .field-hint { font-size: 11px; color: var(--gray-500); }
@@ -77,13 +79,12 @@
   .zip-row { display: flex; gap: 8px; align-items: flex-end; }
   .zip-row .field { flex: 1; margin-bottom: 0; }
   .lookup-btn {
-    height: 42px; padding: 0 16px; background: var(--black); color: var(--white);
-    border: none; border-radius: 8px; font-size: 12px; font-weight: 700;
+    height: 48px; padding: 0 18px; background: var(--black); color: var(--white);
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 700;
     font-family: 'Inter', sans-serif; cursor: pointer; white-space: nowrap;
-    -webkit-font-smoothing: antialiased; transition: opacity 0.15s; flex-shrink: 0;
+    -webkit-font-smoothing: antialiased; flex-shrink: 0;
   }
-  .lookup-btn:hover { opacity: 0.8; }
-  .lookup-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .lookup-btn:disabled { opacity: 0.4; }
 
   .tax-box {
     margin-top: 12px; padding: 14px; background: var(--gray-50);
@@ -91,66 +92,82 @@
   }
   .tax-box.visible { display: block; }
   .tax-box-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 10px; }
-  .tax-line { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--gray-700); padding: 3px 0; }
-  .tax-line.total { font-weight: 700; color: var(--black); border-top: 1px solid #e0e0e0; margin-top: 6px; padding-top: 8px; font-size: 13px; }
-  .tax-line.city-line { display: none; }
-
+  .tax-line { display: flex; justify-content: space-between; font-size: 13px; color: var(--gray-700); padding: 3px 0; }
+  .tax-line.total { font-weight: 700; color: var(--black); border-top: 1px solid #e0e0e0; margin-top: 6px; padding-top: 8px; }
   .override-row { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
   .override-row label { font-size: 11px; color: var(--gray-500); flex-shrink: 0; }
   .override-row input {
-    border: 1.5px solid var(--gray-300); border-radius: 6px; padding: 6px 10px;
-    font-size: 13px; font-family: 'Inter', sans-serif; color: var(--black);
-    outline: none; width: 80px; transition: border-color 0.15s;
+    border: 1.5px solid var(--gray-300); border-radius: 6px; padding: 8px 10px;
+    font-size: 14px; font-family: 'Inter', sans-serif; color: var(--black);
+    outline: none; width: 90px; -webkit-appearance: none;
   }
-  .override-row input:focus { border-color: var(--black); }
   .override-row span { font-size: 13px; color: var(--gray-500); }
 
-  .divider { border: none; border-top: 1px solid #f0f0f0; margin: 22px 0; }
+  .divider { border: none; border-top: 1px solid #f0f0f0; margin: 20px 0; }
 
   .calc-placeholder { font-size: 12px; color: #bbb; padding: 6px 0; }
   .calc-rows { display: none; }
-  .calc-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f5f5f5; font-size: 13.5px; }
+  .calc-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 14px; }
   .calc-row:last-child { border-bottom: none; }
-  .calc-row.bold { font-weight: 700; font-size: 14px; }
+  .calc-row.bold { font-weight: 700; font-size: 15px; }
   .calc-val { font-variant-numeric: tabular-nums; }
 
   .gen-btn {
     width: 100%; background: var(--black); color: var(--white); border: none;
-    border-radius: 8px; padding: 14px; font-size: 14px; font-weight: 700;
+    border-radius: 8px; padding: 16px; font-size: 15px; font-weight: 700;
     font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 20px;
-    -webkit-font-smoothing: antialiased; transition: opacity 0.15s;
+    -webkit-font-smoothing: antialiased;
   }
-  .gen-btn:hover { opacity: 0.85; }
-  .gen-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .gen-btn:disabled { opacity: 0.35; }
 
-  /* ── Preview ── */
-  .preview-card { grid-column: 1 / -1; display: none; }
-  .preview-card.visible { display: block; }
-  .preview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .dl-row { display: flex; gap: 8px; }
+  /* ── Preview area ── */
+  #preview-area { display: none; padding: 0 16px 60px; max-width: 600px; margin: 0 auto; }
+  #preview-area.visible { display: block; }
+
+  .preview-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; flex-wrap: wrap; gap: 10px;
+  }
+  .preview-head-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); }
+  .dl-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .dl-btn {
     border: 1.5px solid var(--gray-300); background: var(--white); border-radius: 999px;
-    padding: 8px 18px; font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
-    color: var(--black); cursor: pointer; transition: background 0.15s;
+    padding: 8px 16px; font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
+    color: var(--black); cursor: pointer;
   }
-  .dl-btn:hover { background: var(--gray-100); }
   .dl-btn.dark { background: var(--black); color: var(--white); border-color: var(--black); }
-  .dl-btn.dark:hover { opacity: 0.85; background: var(--black); }
 
-  #report-wrap { border: 1px solid #e8e8e8; border-radius: 8px; overflow: hidden; background: #fff; }
+  /* ── Report container: fixed width, scaled to fit screen ── */
+  #report-outer {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    background: #fff;
+  }
+  /* Inner report is always rendered at 1100px wide, then scaled */
+  #report-scaler {
+    width: 1100px;
+    transform-origin: top left;
+    /* transform set dynamically by JS */
+  }
 
-  /* ── Square report styles ── */
-  .sq { font-family: 'Inter', -apple-system, sans-serif; background: #fff; }
+  /* ── Square report (always full desktop width) ── */
+  #sq-report {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #fff;
+    width: 1100px;
+  }
   .sq-top { display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:52px; border-bottom:1px solid #e8e8e8; }
-  .sq-top-title { font-size:14px; color:#1a1a1a; }
+  .sq-top-title { font-size:14px; color:#1a1a1a; white-space:nowrap; }
   .sq-top-title strong { font-weight:600; }
-  .sq-top-right { display:flex; gap:10px; align-items:center; }
-  .sq-btn-e { border:1.5px solid #c8c8c8; background:#fff; border-radius:999px; padding:7px 22px; font-size:13px; font-weight:500; font-family:'Inter',sans-serif; color:#1a1a1a; }
-  .sq-btn-n { border:none; background:#1a1a1a; color:#fff; border-radius:999px; padding:8px 24px; font-size:13px; font-weight:700; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; }
+  .sq-top-right { display:flex; gap:10px; align-items:center; flex-shrink:0; }
+  .sq-btn-e { border:1.5px solid #c8c8c8; background:#fff; border-radius:999px; padding:7px 22px; font-size:13px; font-weight:500; font-family:'Inter',sans-serif; color:#1a1a1a; white-space:nowrap; }
+  .sq-btn-n { border:none; background:#1a1a1a; color:#fff; border-radius:999px; padding:8px 24px; font-size:13px; font-weight:700; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; white-space:nowrap; }
   .sq-filters { display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:52px; border-bottom:1px solid #e8e8e8; }
   .sq-pills { display:flex; gap:8px; align-items:center; }
-  .sq-pill-mo { display:inline-flex; align-items:center; background:#f0f0f0; border-radius:999px; padding:10px 12px; font-size:13px; font-family:'Inter',sans-serif; color:#666; gap:4px; }
-  .sq-pill { display:inline-flex; align-items:center; gap:5px; background:#f0f0f0; border-radius:999px; padding:10px 16px; font-size:13px; font-family:'Inter',sans-serif; color:#666; }
+  .sq-pill-mo { display:inline-flex; align-items:center; background:#f0f0f0; border-radius:999px; padding:10px 12px; font-size:13px; font-family:'Inter',sans-serif; color:#666; gap:4px; white-space:nowrap; }
+  .sq-pill { display:inline-flex; align-items:center; gap:5px; background:#f0f0f0; border-radius:999px; padding:10px 16px; font-size:13px; font-family:'Inter',sans-serif; color:#666; white-space:nowrap; }
   .sq-caret { width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; border-top:4.5px solid #888; display:inline-block; vertical-align:middle; }
   .sq-body { padding:36px 28px 48px; }
   .sq-h1 { font-size:20px; font-weight:700; color:#1a1a1a; letter-spacing:-0.02em; margin-bottom:3px; }
@@ -165,18 +182,11 @@
   .sq-tbl tbody td.loc { text-align:left; border-right:1px solid #e8e8e8; padding-right:16px; }
   .sq-tbl .tot td { font-weight:700; border-bottom:none; padding:16px 0; }
   .sq-tbl .tot td.loc { padding-right:16px; }
-
-  @media(max-width:640px) {
-    .main { grid-template-columns:1fr; padding:20px 16px 80px; }
-    .preview-card { grid-column:1; }
-    .nav { padding:0 16px; }
-    .lock-box { margin: 16px; }
-  }
 </style>
 </head>
 <body>
 
-<!-- Lock Screen -->
+<!-- Lock -->
 <div id="lock">
   <div class="lock-box">
     <div class="lock-eyebrow">Exotic Snack Guys</div>
@@ -198,93 +208,86 @@
     <div class="nav-tag">Sales Report Generator</div>
   </nav>
 
-  <div class="main">
+  <div class="form-area">
 
-    <!-- Left card: store + tax -->
     <div class="card">
       <div class="card-label">Store Details</div>
-
       <div class="field">
         <label>Location Name</label>
-        <input type="text" id="f-location" placeholder="e.g. Tallahassee" oninput="recalc()">
+        <input type="text" id="f-location" placeholder="e.g. Tallahassee" oninput="recalc()" autocomplete="off">
         <div class="field-hint">Appears on report — city only, no state</div>
       </div>
-
       <div class="field">
         <label>Report Period</label>
-        <input type="text" id="f-period" placeholder="e.g. May 2026" oninput="recalc()">
+        <input type="text" id="f-period" placeholder="e.g. May 2026" oninput="recalc()" autocomplete="off">
       </div>
+    </div>
 
-      <hr class="divider">
-      <div class="card-label">Tax Rate Lookup</div>
-
+    <div class="card">
+      <div class="card-label">Tax Rate</div>
       <div class="zip-row">
         <div class="field">
           <label>Store ZIP Code</label>
-          <input type="text" id="f-zip" placeholder="e.g. 32301" maxlength="5" oninput="this.value=this.value.replace(/\D/g,'')">
+          <input type="text" inputmode="numeric" id="f-zip" placeholder="e.g. 32301" maxlength="5" oninput="this.value=this.value.replace(/\D/g,'')">
         </div>
         <button class="lookup-btn" id="lookup-btn" onclick="lookupTax()">Look up</button>
       </div>
-
       <div class="tax-box" id="tax-box">
         <div class="tax-box-label">Rates found</div>
         <div class="tax-line" id="tl-state"></div>
-        <div class="tax-line city-line" id="tl-county"></div>
-        <div class="tax-line city-line" id="tl-city"></div>
-        <div class="tax-line city-line" id="tl-local"></div>
+        <div class="tax-line" id="tl-county" style="display:none"></div>
+        <div class="tax-line" id="tl-city" style="display:none"></div>
+        <div class="tax-line" id="tl-local" style="display:none"></div>
         <div class="tax-line total" id="tl-combined"></div>
         <div class="override-row">
-          <label>Override rate:</label>
-          <input type="number" id="f-tax-rate" step="0.01" min="0" max="30" oninput="recalc()">
+          <label>Override:</label>
+          <input type="number" inputmode="decimal" id="f-tax-rate" step="0.01" min="0" max="30" oninput="recalc()">
           <span>%</span>
         </div>
       </div>
     </div>
 
-    <!-- Right card: sales + calculated -->
     <div class="card">
       <div class="card-label">Sales Figures</div>
-
       <div class="field">
         <label>Gross Sales ($)</label>
-        <input type="number" id="f-gross" placeholder="e.g. 47148.67" step="0.01" min="0" oninput="recalc()">
+        <input type="number" inputmode="decimal" id="f-gross" placeholder="0.00" step="0.01" min="0" oninput="recalc()">
       </div>
-
       <div class="field">
         <label>Returns ($)</label>
-        <input type="number" id="f-returns" placeholder="e.g. 39.94" step="0.01" min="0" oninput="recalc()">
-        <div class="field-hint">Enter as positive number</div>
+        <input type="number" inputmode="decimal" id="f-returns" placeholder="0.00" step="0.01" min="0" oninput="recalc()">
+        <div class="field-hint">Enter as a positive number</div>
       </div>
-
       <hr class="divider">
       <div class="card-label">Calculated</div>
-
-      <div class="calc-placeholder" id="calc-ph">Enter sales figures and look up tax rate to see totals</div>
+      <div class="calc-placeholder" id="calc-ph">Fill in sales figures and look up tax rate</div>
       <div class="calc-rows" id="calc-rows">
-        <div class="calc-row"><span>Net Sales</span><span class="calc-val" id="v-net">—</span></div>
-        <div class="calc-row"><span>Tax</span><span class="calc-val" id="v-tax">—</span></div>
-        <div class="calc-row bold"><span>Total Collected</span><span class="calc-val" id="v-total">—</span></div>
+        <div class="calc-row"><span>Net Sales</span><span class="calc-val" id="v-net"></span></div>
+        <div class="calc-row"><span>Tax</span><span class="calc-val" id="v-tax"></span></div>
+        <div class="calc-row bold"><span>Total Collected</span><span class="calc-val" id="v-total"></span></div>
       </div>
-
       <button class="gen-btn" id="gen-btn" onclick="generate()" disabled>Generate Report</button>
     </div>
 
-    <!-- Preview (full width) -->
-    <div class="card preview-card" id="preview-card">
-      <div class="preview-head">
-        <div class="card-label" style="margin-bottom:0">Report Preview</div>
-        <div class="dl-row">
-          <button class="dl-btn" onclick="dlPNG()">↓ PNG</button>
-          <button class="dl-btn" onclick="dlJPG()">↓ JPEG</button>
-          <button class="dl-btn dark" onclick="dlPDF()">↓ PDF</button>
-        </div>
-      </div>
-      <div id="report-wrap">
-        <div id="sq-report" class="sq"></div>
+  </div>
+
+  <!-- Preview -->
+  <div id="preview-area">
+    <div class="preview-head">
+      <div class="preview-head-label">Report Preview</div>
+      <div class="dl-row">
+        <button class="dl-btn" onclick="dlPNG()">↓ PNG</button>
+        <button class="dl-btn" onclick="dlJPG()">↓ JPEG</button>
+        <button class="dl-btn dark" onclick="dlPDF()">↓ PDF</button>
       </div>
     </div>
-
+    <div id="report-outer">
+      <div id="report-scaler">
+        <div id="sq-report"></div>
+      </div>
+    </div>
   </div>
+
 </div>
 
 <script>
@@ -304,85 +307,85 @@ function unlock() {
 }
 document.getElementById('lock-in').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 
-// ── Tax Lookup ─────────────────────────────────────────────────
+// ── Scale report to fit container ────────────────────────────
+function scaleReport() {
+  const outer   = document.getElementById('report-outer');
+  const scaler  = document.getElementById('report-scaler');
+  const REPORT_W = 1100;
+  const available = outer.clientWidth;
+  const scale = available / REPORT_W;
+  scaler.style.transform = `scale(${scale})`;
+  // Shrink the outer container height to match scaled content
+  const reportH = document.getElementById('sq-report').offsetHeight || 0;
+  outer.style.height = (reportH * scale) + 'px';
+}
+window.addEventListener('resize', scaleReport);
+
+// ── Tax Lookup ────────────────────────────────────────────────
 async function lookupTax() {
   const zip = document.getElementById('f-zip').value.trim();
   if (zip.length !== 5) { alert('Please enter a valid 5-digit ZIP code.'); return; }
-
   const btn = document.getElementById('lookup-btn');
   btn.textContent = '...'; btn.disabled = true;
-
   try {
     const res = await fetch(`https://salestaxzip.com/api/v1/rate/${zip}`);
-    if (!res.ok) throw new Error('API error');
-    const json = await res.json();
-    const d = json.data;
-    const rates = d.rates;
-
-    const statePct  = +(rates.state  * 100).toFixed(4);
-    const countyPct = +(rates.county * 100).toFixed(4);
-    const cityPct   = +(rates.city   * 100).toFixed(4);
-    const localPct  = +(rates.local  * 100).toFixed(4);
-    const combined  = +(rates.combined * 100).toFixed(4);
-
-    document.getElementById('tl-state').innerHTML    = `<span>${d.state} state</span><span>${statePct}%</span>`;
-    document.getElementById('tl-county').innerHTML   = countyPct > 0 ? `<span>County</span><span>${countyPct}%</span>` : '';
-    document.getElementById('tl-city').innerHTML     = cityPct   > 0 ? `<span>${d.city} city</span><span>${cityPct}%</span>` : '';
-    document.getElementById('tl-local').innerHTML    = localPct  > 0 ? `<span>Local/district</span><span>${localPct}%</span>` : '';
-    document.getElementById('tl-combined').innerHTML = `<span>Combined rate</span><span>${combined}%</span>`;
-
-    // Show non-zero rows
-    ['tl-county','tl-city','tl-local'].forEach(id => {
-      const el = document.getElementById(id);
-      el.style.display = el.innerHTML ? 'flex' : 'none';
-    });
-
-    document.getElementById('f-tax-rate').value = combined;
+    if (!res.ok) throw new Error();
+    const d = (await res.json()).data;
+    const r = d.rates;
+    const sp = +(r.state   * 100).toFixed(4);
+    const cp = +(r.county  * 100).toFixed(4);
+    const ip = +(r.city    * 100).toFixed(4);
+    const lp = +(r.local   * 100).toFixed(4);
+    const co = +(r.combined* 100).toFixed(4);
+    set('tl-state',    `<span>${d.state} state</span><span>${sp}%</span>`, true);
+    set('tl-county',   cp > 0 ? `<span>County</span><span>${cp}%</span>` : '', cp > 0);
+    set('tl-city',     ip > 0 ? `<span>${d.city} city</span><span>${ip}%</span>` : '', ip > 0);
+    set('tl-local',    lp > 0 ? `<span>Local/district</span><span>${lp}%</span>` : '', lp > 0);
+    set('tl-combined', `<span>Combined rate</span><span>${co}%</span>`, true);
+    document.getElementById('f-tax-rate').value = co;
     document.getElementById('tax-box').classList.add('visible');
     recalc();
-  } catch(e) {
-    alert(`Could not find tax rate for ZIP ${zip}. Please enter the combined rate manually in the Override field.`);
+  } catch {
+    alert(`Could not look up ZIP ${zip}. Enter the combined rate manually using the Override field.`);
     document.getElementById('tax-box').classList.add('visible');
   }
-
   btn.textContent = 'Look up'; btn.disabled = false;
+}
+function set(id, html, show) {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  el.style.display = show ? 'flex' : 'none';
 }
 
 // ── Calculations ──────────────────────────────────────────────
 function fmt(n) {
-  if (isNaN(n) || n === null) return '—';
-  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
   return n < 0 ? `($${abs})` : `$${abs}`;
 }
-
 function recalc() {
-  const gross   = parseFloat(document.getElementById('f-gross').value)   || 0;
-  const returns = parseFloat(document.getElementById('f-returns').value) || 0;
+  const gross   = parseFloat(document.getElementById('f-gross').value)    || 0;
+  const returns = parseFloat(document.getElementById('f-returns').value)  || 0;
   const rate    = parseFloat(document.getElementById('f-tax-rate').value) || 0;
   const loc     = document.getElementById('f-location').value.trim();
   const period  = document.getElementById('f-period').value.trim();
-
   if (!gross || !rate) {
     document.getElementById('calc-ph').style.display = 'block';
     document.getElementById('calc-rows').style.display = 'none';
     document.getElementById('gen-btn').disabled = true;
     return;
   }
-
   const net   = Math.round((gross - returns) * 100) / 100;
   const tax   = Math.round(net * (rate / 100) * 100) / 100;
   const total = Math.round((net + tax) * 100) / 100;
-
   document.getElementById('v-net').textContent   = fmt(net);
   document.getElementById('v-tax').textContent   = `${fmt(tax)} (${rate}%)`;
   document.getElementById('v-total').textContent = fmt(total);
-
   document.getElementById('calc-ph').style.display = 'none';
   document.getElementById('calc-rows').style.display = 'block';
   document.getElementById('gen-btn').disabled = !(gross && rate && loc && period);
 }
 
-// ── Report HTML ───────────────────────────────────────────────
+// ── Build & render report ─────────────────────────────────────
 function buildReport(loc, period, gross, returns, net, tax, total) {
   const dlSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
   return `
@@ -432,38 +435,63 @@ function generate() {
   const total   = Math.round((net + tax) * 100) / 100;
 
   document.getElementById('sq-report').innerHTML = buildReport(loc, period, gross, returns, net, tax, total);
-  const pc = document.getElementById('preview-card');
-  pc.classList.add('visible');
-  setTimeout(() => pc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+
+  const pa = document.getElementById('preview-area');
+  pa.classList.add('visible');
+
+  // Scale after render
+  setTimeout(() => {
+    scaleReport();
+    pa.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
 }
 
 // ── Downloads ─────────────────────────────────────────────────
-function filename(ext) {
+function fname(ext) {
   const loc = document.getElementById('f-location').value.toLowerCase().replace(/\s+/g,'_');
   const per = document.getElementById('f-period').value.toLowerCase().replace(/\s+/g,'_');
   return `square_sales_${loc}_${per}.${ext}`;
 }
 
-function capture(scale=2) {
-  return html2canvas(document.getElementById('sq-report'), { scale, backgroundColor: '#fff', useCORS: true, logging: false });
+// Capture the UNSCALED report at full resolution
+function capture() {
+  const el = document.getElementById('sq-report');
+  // Temporarily reset transform so html2canvas captures at full size
+  const scaler = document.getElementById('report-scaler');
+  const prev = scaler.style.transform;
+  scaler.style.transform = 'none';
+  return html2canvas(el, { scale: 2, backgroundColor: '#fff', useCORS: true, logging: false })
+    .then(canvas => { scaler.style.transform = prev; return canvas; });
 }
 
 function dlPNG() {
-  capture(2).then(c => { const a = document.createElement('a'); a.download = filename('png'); a.href = c.toDataURL('image/png'); a.click(); });
+  capture().then(c => {
+    const a = document.createElement('a');
+    a.download = fname('png');
+    a.href = c.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
 }
 
 function dlJPG() {
-  capture(2).then(c => { const a = document.createElement('a'); a.download = filename('jpg'); a.href = c.toDataURL('image/jpeg', 0.95); a.click(); });
+  capture().then(c => {
+    const a = document.createElement('a');
+    a.download = fname('jpg');
+    a.href = c.toDataURL('image/jpeg', 0.95);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
 }
 
 function dlPDF() {
-  capture(2).then(c => {
+  capture().then(c => {
+    const img = c.toDataURL('image/png');
     const w = window.open('', '_blank');
-    w.document.write(`<!DOCTYPE html><html><head><title>ESG Report</title>
-      <style>*{margin:0;padding:0}body{background:#fff}img{width:100%;display:block}</style></head>
-      <body><img src="${c.toDataURL('image/png')}"></body></html>`);
+    if (!w) { alert('Allow pop-ups to download PDF, or use PNG instead.'); return; }
+    w.document.write(`<!DOCTYPE html><html><head><title>ESG Sales Report</title>
+      <style>*{margin:0;padding:0}body{background:#fff}img{width:100%;display:block}
+      @media print{img{width:100%}}</style></head>
+      <body><img src="${img}"><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);
     w.document.close();
-    setTimeout(() => { w.focus(); w.print(); }, 500);
   });
 }
 </script>
